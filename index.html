@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>GeoSnap | Geo-Tagged Student Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GeoSnap home">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span><strong>GeoSnap</strong><small>CLASSROOM ATTENDANCE</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="time-label">INDIA STANDARD TIME</span>
+      <time id="clock" class="clock">Syncing trusted time…</time>
+      <span id="time-status" class="time-status" role="status">Verifying time</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">SRI KRISHNA COLLEGE</p>
+        <h1>Classroom attendance</h1>
+        <p class="intro-copy">Choose your student record, capture a live classroom photo, and verify your location.</p>
+      </div>
+      <div class="window-card">
+        <span class="window-icon" aria-hidden="true">◷</span>
+        <span><strong>Attendance window</strong><small>8:30 AM – 9:15 AM IST</small></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel checkin-panel" aria-labelledby="checkin-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">ATTENDANCE CHECK-IN</p>
+            <h2 id="checkin-heading">Verify your presence</h2>
+          </div>
+          <span class="secure-tag"><span aria-hidden="true">●</span> Camera only</span>
+        </div>
+
+        <form id="attendance-form" novalidate>
+          <label class="field-label" for="student-select">Select your name and roll number</label>
+          <select id="student-select" required>
+            <option value="">Choose your student record</option>
+          </select>
+
+          <div class="camera-frame" id="camera-frame">
+            <video id="camera" autoplay playsinline muted aria-label="Live classroom camera preview"></video>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="camera-icon" aria-hidden="true">◎</span>
+              <strong>Starting your camera…</strong>
+              <p>Allow camera permission when your browser asks.</p>
+            </div>
+            <img id="photo-preview" class="photo-preview hidden" alt="Preview of the newly captured classroom photo">
+          </div>
+
+          <div class="camera-status">
+            <span id="camera-indicator" class="status-dot"></span>
+            <span id="camera-message">Requesting camera access…</span>
+            <button type="button" class="link-button" id="retry-camera">Retry camera</button>
+          </div>
+
+          <div class="location-result" id="location-result" aria-live="polite">
+            <span class="location-icon" aria-hidden="true">⌖</span>
+            <span><strong id="location-title">Location not captured</strong><small id="location-detail">Your GPS coordinates are captured with the photo.</small></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="button button-secondary" id="capture-button">Capture photo</button>
+            <button type="button" class="button button-primary" id="submit-button" disabled>Submit attendance</button>
+          </div>
+          <button type="button" class="retake-button hidden" id="retake-button">Retake photo</button>
+        </form>
+
+        <p class="permission-note">Camera and GPS require permission and a secure page (HTTPS or localhost). No gallery selection is available.</p>
+      </section>
+
+      <aside class="panel roster-panel" aria-labelledby="roster-heading">
+        <div class="panel-heading roster-heading">
+          <div>
+            <p class="step-label">TODAY</p>
+            <h2 id="roster-heading">Attendance list</h2>
+          </div>
+          <span class="student-count" id="student-count">0 students</span>
+        </div>
+        <p class="table-caption" id="attendance-date">Attendance status for today</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Roll number</th><th scope="col">Student name</th><th scope="col">Status</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody id="attendance-rows">
+              <tr><td colspan="4" class="empty-row">Add your class list in script.js to get started.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="roster-legend"><span class="legend-dot present"></span> Present <span class="legend-dot absent"></span> Absent <span class="legend-dot not-marked"></span> Not marked</div>
+      </aside>
+    </div>
+
+    <section id="result-panel" class="panel result-panel hidden" aria-labelledby="result-heading" aria-live="polite">
+      <div class="result-header">
+        <div><p class="step-label">CHECK-IN RESULT</p><h2 id="result-heading">Attendance result</h2></div>
+        <span id="result-status" class="status-badge"></span>
+      </div>
+      <div class="result-content">
+        <img id="result-photo" class="result-photo" alt="Captured classroom photo">
+        <dl class="result-details" id="result-details"></dl>
+      </div>
+      <p class="result-message" id="result-message"></p>
+    </section>
+
+    <footer class="footer">
+      <span>GeoSnap · Sri Krishna College</span>
+      <span>Browser-only records are not shared and can be altered or cleared; they are not tamper-proof.</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script src="script.js"></script>
+</body>
+</html>
